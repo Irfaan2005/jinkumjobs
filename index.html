@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jinkum — Career Upskilling for Fresh Graduates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<style>
+:root {
+  --brand:#2563EB; --brand-light:#EFF6FF; --brand-border:#BFDBFE; --brand-dark:#1E40AF;
+  --success:#16A34A; --success-light:#F0FDF4; --success-border:#BBF7D0;
+  --warning:#D97706; --warning-light:#FFFBEB; --warning-border:#FDE68A;
+  --danger:#DC2626;  --danger-light:#FEF2F2;  --danger-border:#FECACA;
+  --text-primary:#111827; --text-secondary:#4B5563; --text-muted:#9CA3AF;
+  --surface-page:#F9FAFB; --surface-card:#FFFFFF; --surface-subtle:#F3F4F6;
+  --border:#E5E7EB; --border-strong:#D1D5DB;
+  --radius-sm:6px; --radius:10px; --radius-lg:14px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 4px 12px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.04);
+  --shadow-lg:0 12px 32px rgba(0,0,0,.12),0 4px 8px rgba(0,0,0,.06);
+  --font-display:'DM Sans',sans-serif; --font-body:'Inter',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-body);background:var(--surface-page);color:var(--text-primary);min-height:100vh;line-height:1.6}
+button{font-family:var(--font-body);cursor:pointer}
+input,textarea{font-family:var(--font-body)}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.app-wrapper{display:flex;flex-direction:column;min-height:100vh}
+
+/* HEADER */
+.header{background:var(--surface-card);border-bottom:1px solid var(--border);padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:var(--shadow-sm)}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:34px;height:34px;background:var(--brand);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+.logo-text{font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--text-primary);letter-spacing:-.02em}
+.logo-tagline{font-size:11px;color:var(--text-muted);margin-left:4px}
+.header-actions{display:flex;gap:8px;align-items:center}
+
+/* STATUS BANNER */
+.status-banner{padding:10px 2rem;display:flex;align-items:center;gap:10px;font-size:13px;border-bottom:1px solid var(--border);background:var(--surface-subtle);color:var(--text-secondary)}
+.status-banner.ready{background:var(--success-light);border-bottom-color:var(--success-border);color:var(--success)}
+.status-banner.partial{background:var(--warning-light);border-bottom-color:var(--warning-border);color:var(--warning)}
+.status-banner.error{background:var(--danger-light);border-bottom-color:var(--danger-border);color:var(--danger)}
+.status-banner i{font-size:15px;flex-shrink:0}
+.status-banner strong{font-weight:600}
+
+/* STEPPER */
+.stepper-wrap{background:var(--surface-card);border-bottom:1px solid var(--border);padding:0 2rem}
+.stepper{display:flex;align-items:center;max-width:860px;margin:0 auto;height:58px}
+.step-item{display:flex;align-items:center;flex:1}
+.step-item:last-child{flex:0 0 auto}
+.step-btn{display:flex;align-items:center;gap:9px;padding:6px 10px 6px 6px;border-radius:var(--radius-sm);border:none;background:transparent;cursor:pointer;transition:background .15s;white-space:nowrap}
+.step-btn:hover{background:var(--surface-subtle)}
+.step-num{width:24px;height:24px;border-radius:50%;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--border-strong);color:var(--text-muted);background:var(--surface-card);flex-shrink:0;transition:all .2s}
+.step-label{font-size:13px;color:var(--text-muted);transition:color .2s}
+.step-connector{flex:1;height:1px;background:var(--border);margin:0 6px;min-width:20px}
+.step-item.active .step-num{background:var(--brand);border-color:var(--brand);color:#fff}
+.step-item.active .step-label{color:var(--brand);font-weight:500}
+.step-item.done .step-num{background:var(--success-light);border-color:var(--success-border);color:var(--success)}
+.step-item.done .step-label{color:var(--text-secondary)}
+
+/* MAIN */
+.main{flex:1;padding:2rem}
+.content-wrap{max-width:860px;margin:0 auto}
+.panel{display:none}
+.panel.active{display:block}
+.panel-header{margin-bottom:1.75rem}
+.panel-title{font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--text-primary);letter-spacing:-.02em;margin-bottom:6px}
+.panel-sub{font-size:14px;color:var(--text-secondary);line-height:1.6;max-width:580px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:var(--radius-sm);font-size:13px;font-weight:500;border:none;cursor:pointer;transition:all .15s;white-space:nowrap;line-height:1}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed;pointer-events:none}
+.btn-secondary{background:var(--surface-card);color:var(--text-secondary);border:1px solid var(--border-strong)}
+.btn-secondary:hover{background:var(--surface-subtle)}
+.btn-ghost{background:transparent;color:var(--text-secondary);border:none;padding:9px 12px}
+.btn-ghost:hover{background:var(--surface-subtle)}
+.btn-sm{padding:6px 12px;font-size:12px}
+.nav-row{display:flex;gap:10px;align-items:center;margin-top:2rem;flex-wrap:wrap}
+
+/* FORMS */
+.form-label{display:block;font-size:13px;font-weight:500;color:var(--text-secondary);margin-bottom:6px}
+.form-input,.form-textarea{width:100%;padding:10px 14px;font-size:14px;color:var(--text-primary);background:var(--surface-card);border:1px solid var(--border-strong);border-radius:var(--radius-sm);outline:none;transition:border-color .15s,box-shadow .15s;line-height:1.5}
+.form-input:focus,.form-textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.form-textarea{resize:none;height:110px}
+
+/* UPLOAD */
+.upload-zone{border:2px dashed var(--border-strong);border-radius:var(--radius-lg);padding:3rem 2rem;text-align:center;background:var(--surface-page);cursor:pointer;transition:all .2s;margin-bottom:1rem}
+.upload-zone:hover,.upload-zone.dragover{border-color:var(--brand);background:var(--brand-light)}
+.upload-zone-icon{font-size:36px;color:var(--text-muted);margin-bottom:14px;display:block;transition:color .2s}
+.upload-zone:hover .upload-zone-icon,.upload-zone.dragover .upload-zone-icon{color:var(--brand)}
+.upload-zone-title{font-size:15px;font-weight:500;color:var(--text-primary);margin-bottom:4px}
+.upload-zone-sub{font-size:13px;color:var(--text-muted)}
+.upload-zone-sub span{color:var(--brand);font-weight:500}
+.hidden-input{display:none}
+.file-preview-bar{display:none;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--radius-sm);background:var(--success-light);border:1px solid var(--success-border);margin-bottom:1rem}
+.file-preview-bar.visible{display:flex}
+.file-preview-bar i{font-size:18px;color:var(--success);flex-shrink:0}
+.file-preview-name{font-size:13px;font-weight:500;color:var(--success);flex:1}
+.file-preview-size{font-size:12px;color:var(--success);opacity:.8}
+.file-remove-btn{background:none;border:none;cursor:pointer;color:var(--success);padding:4px;border-radius:var(--radius-sm);display:flex;align-items:center;font-size:14px;opacity:.7}
+.file-remove-btn:hover{opacity:1}
+
+/* LOADING */
+.loading-state{display:none;text-align:center;padding:3.5rem 1rem}
+.loading-state.active{display:block}
+.spinner{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--brand);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 1.25rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-title{font-size:15px;font-weight:500;color:var(--text-primary);margin-bottom:1.5rem}
+.loading-steps{display:flex;flex-direction:column;gap:8px;align-items:center}
+.loading-step{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted);transition:color .2s}
+.loading-step i{font-size:14px}
+.loading-step.active{color:var(--brand);font-weight:500}
+.loading-step.done{color:var(--success)}
+
+/* CV PARSED BOX */
+.cv-parsed-box{display:none;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:1rem;background:var(--surface-card);box-shadow:var(--shadow-sm)}
+.cv-parsed-box.visible{display:block}
+.cv-parsed-header{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--success-light);border-bottom:1px solid var(--success-border)}
+.cv-parsed-header i{color:var(--success);font-size:15px}
+.cv-parsed-header p{font-size:13px;font-weight:500;color:var(--success)}
+.cv-tags{padding:14px 16px;display:flex;flex-wrap:wrap;gap:7px}
+.cv-profile-sections{padding:0 16px 14px;display:flex;flex-direction:column;gap:10px}
+.cv-section{border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden}
+.cv-section-header{padding:8px 12px;background:var(--surface-subtle);border-bottom:1px solid var(--border);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);display:flex;align-items:center;gap:6px}
+.cv-section-body{padding:10px 12px;font-size:13px;color:var(--text-secondary);line-height:1.6}
+
+/* TAGS / CHIPS */
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:12px;line-height:1.4}
+.tag-default{background:var(--surface-subtle);color:var(--text-secondary);border:1px solid var(--border)}
+.tag-brand{background:var(--brand-light);color:var(--brand-dark);border:1px solid var(--brand-border);font-weight:500}
+.tag-success{background:var(--success-light);color:var(--success);border:1px solid var(--success-border)}
+.tag-danger{background:var(--danger-light);color:var(--danger);border:1px solid var(--danger-border)}
+.tag-warning{background:var(--warning-light);color:var(--warning);border:1px solid var(--warning-border)}
+.chip{padding:6px 14px;border-radius:20px;font-size:13px;border:1px solid var(--border-strong);background:var(--surface-card);color:var(--text-secondary);cursor:pointer;transition:all .12s}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand-light);border-color:var(--brand-border);color:var(--brand-dark);font-weight:500}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1rem}
+
+/* ACHIEVEMENTS */
+.achieve-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.25rem}
+.achieve-card{border:1.5px dashed var(--border-strong);border-radius:var(--radius-lg);padding:1.5rem 1rem;cursor:pointer;background:var(--surface-page);transition:all .15s;text-align:center}
+.achieve-card:hover{border-color:var(--brand);background:var(--brand-light)}
+.achieve-card.added{border-style:solid;border-color:var(--success-border);background:var(--success-light)}
+.achieve-card-icon{font-size:26px;color:var(--text-muted);margin-bottom:10px;display:block;transition:color .15s}
+.achieve-card:hover .achieve-card-icon{color:var(--brand)}
+.achieve-card.added .achieve-card-icon{color:var(--success)}
+.achieve-card-title{font-size:13px;font-weight:500;color:var(--text-primary);margin-bottom:3px}
+.achieve-card.added .achieve-card-title{color:var(--success)}
+.achieve-card-sub{font-size:12px;color:var(--text-muted)}
+.achieve-card.added .achieve-card-sub{color:var(--success);opacity:.8}
+.added-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--success);font-weight:500;margin-top:6px}
+.achieve-list{display:flex;flex-direction:column;gap:8px;margin-top:1rem}
+.achieve-item{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:var(--radius-sm);background:var(--surface-card);border:1px solid var(--border);font-size:13px;color:var(--text-secondary)}
+.achieve-item i{color:var(--success);font-size:15px;margin-top:1px;flex-shrink:0}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(2px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface-card);border-radius:var(--radius-lg);border:1px solid var(--border);padding:1.75rem;width:420px;max-width:100%;box-shadow:var(--shadow-lg);animation:modal-in .2s ease}
+@keyframes modal-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-title{font-size:16px;font-weight:600;color:var(--text-primary);margin-bottom:1.25rem;font-family:var(--font-display)}
+.modal-footer{display:flex;gap:8px;justify-content:flex-end;margin-top:1.25rem}
+
+/* RESULTS */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:1.5rem}
+.stat-card{background:var(--surface-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;text-align:center;box-shadow:var(--shadow-sm)}
+.stat-val{font-family:var(--font-display);font-size:32px;font-weight:600;display:block;line-height:1;margin-bottom:6px}
+.stat-lbl{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+.stat-card.c-success .stat-val{color:var(--success)}
+.stat-card.c-warning .stat-val{color:var(--warning)}
+.stat-card.c-brand   .stat-val{color:var(--brand)}
+.job-list{display:flex;flex-direction:column;gap:10px;margin-top:1rem}
+.job-card{background:var(--surface-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;cursor:pointer;transition:border-color .15s,box-shadow .15s;box-shadow:var(--shadow-sm)}
+.job-card:hover{border-color:var(--border-strong);box-shadow:var(--shadow-md)}
+.job-card.strong{border-left:3px solid var(--success)}
+.job-card.partial{border-left:3px solid var(--warning)}
+.job-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.job-role{font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:3px}
+.job-company{font-size:13px;color:var(--text-secondary)}
+.match-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:500;flex-shrink:0}
+.match-badge.strong{background:var(--success-light);color:var(--success);border:1px solid var(--success-border)}
+.match-badge.partial{background:var(--warning-light);color:var(--warning);border:1px solid var(--warning-border)}
+.job-meta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px}
+.job-meta-item{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text-muted)}
+.job-meta-item i{font-size:13px}
+.job-meta-link{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--brand);text-decoration:none}
+.job-meta-link:hover{text-decoration:underline}
+.skill-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.job-detail{display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.job-detail.open{display:block}
+.detail-heading{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:10px}
+.gap-items{display:flex;flex-direction:column;gap:6px}
+.gap-row{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:var(--radius-sm);background:var(--warning-light);border:1px solid var(--warning-border);font-size:12px;color:var(--text-secondary)}
+.gap-row i{color:var(--warning);font-size:13px;margin-top:1px;flex-shrink:0}
+.gap-row strong{color:var(--text-primary);font-weight:500}
+.job-expand-hint{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text-muted);margin-top:10px;user-select:none}
+.job-expand-hint i{font-size:12px;transition:transform .2s}
+.job-card.expanded .job-expand-hint i{transform:rotate(180deg)}
+
+/* ACTION PLAN */
+.action-plan{margin-top:1.75rem;background:var(--surface-card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm)}
+.action-plan-header{padding:1rem 1.5rem;background:linear-gradient(135deg,#EFF6FF 0%,#F0FDF4 100%);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.action-plan-header i{font-size:20px;color:var(--brand)}
+.action-plan-header-text h3{font-size:15px;font-weight:600;color:var(--text-primary);font-family:var(--font-display)}
+.action-plan-header-text p{font-size:12px;color:var(--text-secondary);margin-top:2px}
+.plan-items{padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:1rem}
+.plan-item{display:flex;gap:14px;align-items:flex-start;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.plan-item:last-child{border-bottom:none;padding-bottom:0}
+.plan-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;margin-top:1px}
+.plan-num.n1{background:var(--brand-light);color:var(--brand-dark);border:1px solid var(--brand-border)}
+.plan-num.n2{background:var(--warning-light);color:var(--warning);border:1px solid var(--warning-border)}
+.plan-num.n3{background:var(--success-light);color:var(--success);border:1px solid var(--success-border)}
+.plan-num.n-more{background:var(--surface-subtle);color:var(--text-secondary);border:1px solid var(--border-strong)}
+.plan-info{flex:1}
+.plan-skill{font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:3px}
+.plan-why{font-size:12px;color:var(--text-secondary);margin-bottom:6px}
+.plan-resource-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.plan-resource{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--brand);font-weight:500}
+.plan-resource:hover{text-decoration:underline}
+.plan-duration{font-size:11px;color:var(--text-muted);padding:2px 8px;background:var(--surface-subtle);border-radius:10px;border:1px solid var(--border)}
+
+/* AI BADGE */
+.ai-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#059669;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:10px;padding:2px 8px;font-weight:500}
+
+/* RESULT ACTIONS */
+.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:1.5rem;padding:1.25rem;background:var(--surface-subtle);border-radius:var(--radius-lg);border:1px solid var(--border);align-items:center}
+.result-actions p{flex:1;font-size:13px;color:var(--text-secondary);min-width:160px}
+
+/* SOURCE PILL */
+.source-tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 8px;border-radius:10px;background:var(--brand-light);color:var(--brand-dark);border:1px solid var(--brand-border);font-weight:500}
+
+/* ERROR CALLOUT */
+.error-callout{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:var(--radius-sm);background:var(--danger-light);border:1px solid var(--danger-border);margin-bottom:1rem}
+.error-callout i{color:var(--danger);font-size:16px;margin-top:1px;flex-shrink:0}
+.error-callout p{font-size:13px;color:var(--text-primary);line-height:1.5}
+.error-callout p strong{font-weight:600}
+
+/* TOAST */
+.toast-container{position:fixed;bottom:1.5rem;right:1.5rem;z-index:300;display:flex;flex-direction:column;gap:8px}
+.toast{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:var(--radius-sm);background:var(--text-primary);color:#fff;font-size:13px;box-shadow:var(--shadow-lg);animation:toast-in .25s ease;max-width:320px}
+.toast i{font-size:15px;flex-shrink:0}
+.toast.success{background:var(--success)}
+.toast.info{background:var(--brand)}
+.toast.warning{background:var(--warning)}
+@keyframes toast-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* MISC */
+.pref-section{margin-top:1.25rem}
+.results-subtitle{font-size:13px;color:var(--text-secondary);margin-bottom:1.5rem;line-height:1.6}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  .header{padding:0 1rem}
+  .stepper-wrap{padding:0 1rem;overflow-x:auto}
+  .step-label{display:none}
+  .main{padding:1.25rem 1rem}
+  .achieve-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr}
+  .job-top{flex-direction:column}
+  .result-actions{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<div class="app-wrapper">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-mark">
+          <img src="jinkumlogo.png" style="width: 40px" alt="Jinkum Logo">
+      </div>
+      <!-- <div class="logo-mark"><i class="fa-solid fa-rocket" aria-hidden="true"></i></div> -->
+      <span class="logo-text">Jinkum</span>
+      <span class="logo-tagline">Career Upskilling</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-ghost btn-sm" onclick="resetAll()">
+        <i class="fa-solid fa-rotate-left"></i> Start over
+      </button>
+    </div>
+  </header>
+
+  <!-- STATUS BANNER -->
+  <div class="status-banner" id="statusBanner">
+    <i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>
+    <span>Connecting…</span>
+  </div>
+
+  <!-- STEPPER -->
+  <div class="stepper-wrap">
+    <nav class="stepper" aria-label="Setup steps">
+      <div class="step-item active" id="step-ind-1">
+        <button class="step-btn" onclick="goStep(1)"><div class="step-num" id="step-num-1">1</div><span class="step-label">Upload CV</span></button>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item" id="step-ind-2">
+        <button class="step-btn" onclick="goStep(2)"><div class="step-num" id="step-num-2">2</div><span class="step-label">Achievements</span></button>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item" id="step-ind-3">
+        <button class="step-btn" onclick="goStep(3)"><div class="step-num" id="step-num-3">3</div><span class="step-label">Job target</span></button>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step-item" id="step-ind-4">
+        <button class="step-btn" onclick="goStep(4)"><div class="step-num" id="step-num-4">4</div><span class="step-label">Results &amp; plan</span></button>
+      </div>
+    </nav>
+  </div>
+
+  <main class="main">
+    <div class="content-wrap">
+
+      <!-- STEP 1: CV UPLOAD -->
+      <section class="panel active" id="panel-1">
+        <div class="panel-header">
+          <h1 class="panel-title">Upload your CV</h1>
+          <p class="panel-sub">Upload your CV as a PDF. GPT-4o reads it and extracts your skills, education, experience, and qualifications into a structured profile.</p>
+        </div>
+        <div class="upload-zone" id="uploadZone"
+             onclick="document.getElementById('cvInput').click()"
+             ondragover="handleDragOver(event)" ondragleave="handleDragLeave()" ondrop="handleDrop(event)"
+             role="button" tabindex="0"
+             onkeydown="if(event.key==='Enter'||event.key===' ')document.getElementById('cvInput').click()">
+          <i class="fa-regular fa-file-pdf upload-zone-icon" aria-hidden="true"></i>
+          <p class="upload-zone-title">Drop your CV here</p>
+          <p class="upload-zone-sub">or <span>browse files</span> — PDF only, max 10 MB</p>
+        </div>
+        <input type="file" id="cvInput" class="hidden-input" accept=".pdf" onchange="handleCVUpload(event)">
+        <div class="file-preview-bar" id="cvPreviewBar">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span class="file-preview-name" id="cvFileName"></span>
+          <span class="file-preview-size" id="cvFileSize"></span>
+          <button class="file-remove-btn" onclick="removeCv()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="loading-state" id="cvLoading">
+          <div class="spinner"></div>
+          <p class="loading-title">Reading your CV…</p>
+          <div class="loading-steps">
+            <div class="loading-step" id="ls1"><i class="fa-regular fa-circle"></i> Extracting text from PDF</div>
+            <div class="loading-step" id="ls2"><i class="fa-regular fa-circle"></i> Identifying skills and tools</div>
+            <div class="loading-step" id="ls3"><i class="fa-regular fa-circle"></i> Mapping experience and education</div>
+            <div class="loading-step" id="ls4"><i class="fa-regular fa-circle"></i> Building your profile dataset</div>
+          </div>
+        </div>
+        <div class="cv-parsed-box" id="cvParsedBox">
+          <div class="cv-parsed-header">
+            <i class="fa-solid fa-circle-check"></i>
+            <p id="cvParsedCount">CV analysed</p>
+            <span style="margin-left:auto"><span class="ai-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> GPT-4o</span></span>
+          </div>
+          <div class="cv-tags" id="cvTags"></div>
+          <div class="cv-profile-sections" id="cvProfileSections"></div>
+        </div>
+        <div id="cvError" style="display:none"></div>
+        <div class="nav-row">
+          <button class="btn btn-primary" id="step1Next" onclick="nextStep()" disabled>
+            Continue <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 2: ACHIEVEMENTS -->
+      <section class="panel" id="panel-2">
+        <div class="panel-header">
+          <h1 class="panel-title">Add your achievements</h1>
+          <p class="panel-sub">Go beyond your CV. Add certifications, project links, portfolio screenshots, or referrals — these are included when the AI analyses your job matches.</p>
+        </div>
+        <div class="achieve-grid">
+          <div class="achieve-card" id="ac-text" onclick="openAchieveModal('text')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openAchieveModal('text')">
+            <span class="achieve-card-icon"><i class="fa-regular fa-file-lines"></i></span>
+            <p class="achieve-card-title">Certifications &amp; awards</p>
+            <span class="achieve-card-sub">Type or paste text</span>
+            <div class="added-badge" id="added-text" style="display:none"><i class="fa-solid fa-check"></i> Added</div>
+          </div>
+          <div class="achieve-card" id="ac-img" onclick="openAchieveModal('img')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openAchieveModal('img')">
+            <span class="achieve-card-icon"><i class="fa-regular fa-image"></i></span>
+            <p class="achieve-card-title">Portfolio screenshots</p>
+            <span class="achieve-card-sub">Upload images</span>
+            <div class="added-badge" id="added-img" style="display:none"><i class="fa-solid fa-check"></i> Added</div>
+          </div>
+          <div class="achieve-card" id="ac-link" onclick="openAchieveModal('link')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openAchieveModal('link')">
+            <span class="achieve-card-icon"><i class="fa-solid fa-link"></i></span>
+            <p class="achieve-card-title">Portfolio or GitHub</p>
+            <span class="achieve-card-sub">Paste a URL</span>
+            <div class="added-badge" id="added-link" style="display:none"><i class="fa-solid fa-check"></i> Added</div>
+          </div>
+          <div class="achieve-card" id="ac-ref" onclick="openAchieveModal('ref')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openAchieveModal('ref')">
+            <span class="achieve-card-icon"><i class="fa-solid fa-user-check"></i></span>
+            <p class="achieve-card-title">Referral or reference</p>
+            <span class="achieve-card-sub">Name &amp; contact</span>
+            <div class="added-badge" id="added-ref" style="display:none"><i class="fa-solid fa-check"></i> Added</div>
+          </div>
+        </div>
+        <div class="achieve-list" id="achieveList"></div>
+        <div class="nav-row">
+          <button class="btn btn-primary" onclick="nextStep()">Continue <i class="fa-solid fa-arrow-right"></i></button>
+          <button class="btn btn-secondary" onclick="nextStep()">Skip for now</button>
+          <button class="btn btn-ghost" onclick="prevStep()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+        </div>
+      </section>
+
+      <!-- STEP 3: JOB TARGET -->
+      <section class="panel" id="panel-3">
+        <div class="panel-header">
+          <h1 class="panel-title">What are you looking for?</h1>
+          <p class="panel-sub">Describe your ideal role. Exa will search live job boards for real listings, then GPT-4o matches each one against your CV and builds your action plan.</p>
+        </div>
+        <label class="form-label" for="jobPrompt">Describe your ideal role</label>
+        <textarea id="jobPrompt" class="form-textarea" placeholder="e.g. Entry-level data analyst role in Singapore, ideally in fintech or e-commerce. Open to hybrid or remote. Interested in SQL, Python, and dashboarding."></textarea>
+        <div class="pref-section">
+          <p class="form-label">Or pick a category</p>
+          <div class="chip-row" id="categoryChips">
+            <button class="chip" onclick="selectCategory(this,'Software Engineering')">Software Engineering</button>
+            <button class="chip" onclick="selectCategory(this,'Data & Analytics')">Data & Analytics</button>
+            <button class="chip" onclick="selectCategory(this,'Artificial Intelligence')">Artificial Intelligence</button>
+            <button class="chip" onclick="selectCategory(this,'Cybersecurity')">Cybersecurity</button>
+            <button class="chip" onclick="selectCategory(this,'Cloud & DevOps')">Cloud & DevOps</button>
+            <button class="chip" onclick="selectCategory(this,'QA & Test Engineering')">QA & Test Engineering</button>
+            <button class="chip" onclick="selectCategory(this,'IT Support')">IT Support</button>
+
+            <button class="chip" onclick="selectCategory(this,'Product Management')">Product Management</button>
+            <button class="chip" onclick="selectCategory(this,'Project Management')">Project Management</button>
+            <button class="chip" onclick="selectCategory(this,'UX/UI Design')">UX/UI Design</button>
+            <button class="chip" onclick="selectCategory(this,'Graphic Design')">Graphic Design</button>
+
+            <button class="chip" onclick="selectCategory(this,'Business Analysis')">Business Analysis</button>
+            <button class="chip" onclick="selectCategory(this,'Consulting')">Consulting</button>
+            <button class="chip" onclick="selectCategory(this,'Operations')">Operations</button>
+            <button class="chip" onclick="selectCategory(this,'Supply Chain')">Supply Chain</button>
+
+            <button class="chip" onclick="selectCategory(this,'Digital Marketing')">Digital Marketing</button>
+            <button class="chip" onclick="selectCategory(this,'Brand Marketing')">Brand Marketing</button>
+            <button class="chip" onclick="selectCategory(this,'Sales')">Sales</button>
+            <button class="chip" onclick="selectCategory(this,'Business Development')">Business Development</button>
+
+            <button class="chip" onclick="selectCategory(this,'Finance')">Finance</button>
+            <button class="chip" onclick="selectCategory(this,'Accounting')">Accounting</button>
+            <button class="chip" onclick="selectCategory(this,'Investment Banking')">Investment Banking</button>
+            <button class="chip" onclick="selectCategory(this,'Risk Management')">Risk Management</button>
+
+            <button class="chip" onclick="selectCategory(this,'Human Resources')">Human Resources</button>
+            <button class="chip" onclick="selectCategory(this,'Talent Acquisition')">Talent Acquisition</button>
+
+            <button class="chip" onclick="selectCategory(this,'Mechanical Engineering')">Mechanical Engineering</button>
+            <button class="chip" onclick="selectCategory(this,'Electrical Engineering')">Electrical Engineering</button>
+            <button class="chip" onclick="selectCategory(this,'Civil Engineering')">Civil Engineering</button>
+            <button class="chip" onclick="selectCategory(this,'Chemical Engineering')">Chemical Engineering</button>
+            <button class="chip" onclick="selectCategory(this,'Biomedical Engineering')">Biomedical Engineering</button>
+
+            <button class="chip" onclick="selectCategory(this,'Healthcare Administration')">Healthcare Administration</button>
+            <button class="chip" onclick="selectCategory(this,'Clinical Research')">Clinical Research</button>
+            <button class="chip" onclick="selectCategory(this,'Pharmaceutical')">Pharmaceutical</button>
+
+            <button class="chip" onclick="selectCategory(this,'Government')">Government</button>
+            <button class="chip" onclick="selectCategory(this,'Education')">Education</button>
+            <button class="chip" onclick="selectCategory(this,'Research')">Research</button>
+            <button class="chip" onclick="selectCategory(this,'Sustainability')">Sustainability</button>
+          </div>
+        </div>
+        <div class="pref-section">
+          <p class="form-label">Preferences</p>
+          <div class="chip-row" id="prefChips">
+                <button class="chip" onclick="this.classList.toggle('active')">Singapore</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Malaysia</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Remote</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Hybrid</button>
+                <button class="chip" onclick="this.classList.toggle('active')">On-site</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Overseas</button>
+
+                <button class="chip" onclick="this.classList.toggle('active')">Full-time</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Graduate Programme</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Internship</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Contract</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Part-time</button>
+
+                <button class="chip" onclick="this.classList.toggle('active')">Startup</button>
+                <button class="chip" onclick="this.classList.toggle('active')">SME</button>
+                <button class="chip" onclick="this.classList.toggle('active')">MNC</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Government Agency</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Non-profit</button>
+
+                <button class="chip" onclick="this.classList.toggle('active')">FinTech</button>
+                <button class="chip" onclick="this.classList.toggle('active')">AI</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Healthcare</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Banking</button>
+                <button class="chip" onclick="this.classList.toggle('active')">E-commerce</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Cybersecurity</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Education</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Media</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Logistics</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Sustainability</button>
+
+                <button class="chip" onclick="this.classList.toggle('active')">SGD 3k+</button>
+                <button class="chip" onclick="this.classList.toggle('active')">SGD 4k+</button>
+                <button class="chip" onclick="this.classList.toggle('active')">SGD 5k+</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Highest Salary</button>
+
+                <button class="chip" onclick="this.classList.toggle('active')">Fast-paced</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Work-life Balance</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Leadership Opportunities</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Client-facing</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Technical</button>
+                <button class="chip" onclick="this.classList.toggle('active')">Creative</button>
+          </div>
+        </div>
+        <div class="nav-row">
+          <button class="btn btn-primary" onclick="runJobSearch()">
+            <i class="fa-solid fa-magnifying-glass"></i> Search live jobs &amp; analyse gaps
+          </button>
+          <button class="btn btn-ghost" onclick="prevStep()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+        </div>
+      </section>
+
+      <!-- STEP 4: RESULTS -->
+      <section class="panel" id="panel-4">
+        <div class="loading-state" id="searchLoading">
+          <div class="spinner"></div>
+          <p class="loading-title" id="searchLoadingTitle">Searching live job listings…</p>
+          <div class="loading-steps">
+            <div class="loading-step" id="sl1"><i class="fa-regular fa-circle"></i> Fetching live listings via Exa</div>
+            <div class="loading-step" id="sl2"><i class="fa-regular fa-circle"></i> Analysing each listing against your CV</div>
+            <div class="loading-step" id="sl3"><i class="fa-regular fa-circle"></i> Identifying skill gaps per role</div>
+            <div class="loading-step" id="sl4"><i class="fa-regular fa-circle"></i> Generating your personalised action plan</div>
+          </div>
+        </div>
+
+        <div id="resultsContent" style="display:none">
+          <div class="panel-header">
+            <h1 class="panel-title">Your job matches
+              <span class="ai-badge" style="font-size:12px;margin-left:10px;vertical-align:middle"><i class="fa-solid fa-wand-magic-sparkles"></i> Exa + GPT-4o</span>
+            </h1>
+            <p class="panel-sub results-subtitle" id="resultsSub"></p>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card c-success"><span class="stat-val" id="statStrong">0</span><span class="stat-lbl">Strong match</span></div>
+            <div class="stat-card c-warning"><span class="stat-val" id="statPartial">0</span><span class="stat-lbl">Partial match</span></div>
+            <div class="stat-card c-brand"><span class="stat-val" id="statGaps">0</span><span class="stat-lbl">Skills to add</span></div>
+          </div>
+          <div class="chip-row">
+            <button class="chip active" id="fAll"     onclick="filterJobs('all',this)">All jobs</button>
+            <button class="chip"        id="fStrong"  onclick="filterJobs('strong',this)">Strong match</button>
+            <button class="chip"        id="fPartial" onclick="filterJobs('partial',this)">Partial match</button>
+          </div>
+          <div class="job-list" id="jobList" aria-live="polite"></div>
+          <div class="action-plan">
+            <div class="action-plan-header">
+              <i class="fa-solid fa-map"></i>
+              <div class="action-plan-header-text">
+                <h3>Your upskilling action plan</h3>
+                <p>Prioritised by impact on your match rate — generated by GPT-4o</p>
+              </div>
+            </div>
+            <div class="plan-items" id="planItems"></div>
+          </div>
+          <div class="result-actions">
+            <p>Generate a week-by-week study schedule or export your matches as a CSV report.</p>
+            <button class="btn btn-primary" onclick="generateStudyPlan()"><i class="fa-solid fa-graduation-cap"></i> Build study plan</button>
+            <button class="btn btn-secondary" onclick="exportReport()"><i class="fa-solid fa-download"></i> Export CSV</button>
+          </div>
+          <div id="studyPlanBox" style="display:none;margin-top:1.5rem">
+            <div class="action-plan">
+              <div class="action-plan-header">
+                <i class="fa-solid fa-calendar-days"></i>
+                <div class="action-plan-header-text">
+                  <h3>Week-by-week study plan</h3>
+                  <p>Generated by GPT-4o based on your skill gaps</p>
+                </div>
+              </div>
+              <div style="padding:1.25rem 1.5rem;font-size:14px;color:var(--text-secondary);line-height:1.7" id="studyPlanContent"></div>
+            </div>
+          </div>
+          <div class="nav-row" style="margin-top:1rem">
+            <button class="btn btn-ghost" onclick="prevStep()"><i class="fa-solid fa-arrow-left"></i> Refine search</button>
+          </div>
+        </div>
+        <div id="searchError" style="display:none;margin-top:1rem"></div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+/* ============================================================
+   CONFIGURATION
+   Paste your Cloudflare Worker URL below (no trailing slash).
+   The Worker must have both OPENAI_API_KEY and EXA_API_KEY
+   set as secret variables.
+============================================================ */
+const WORKER_URL = 'https://flat-cake-2a4f.amirirfaan-mf.workers.dev';
+
+/* ============================================================
+   JOB SITES — curated list of reliable SG job boards.
+   Exa restricts its search to only these domains.
+   Add or remove entries to adjust coverage.
+============================================================ */
+const JOB_SITES = [
+  'mycareersfuture.gov.sg',   // Singapore government job portal
+  'jobstreet.com.sg',         // Major SG job board
+  'jobsdb.com',               // Widely used in SG / SEA
+  'linkedin.com/jobs',        // LinkedIn job listings
+  'glassdoor.com',            // Includes company reviews + salaries
+  'techinasia.com/jobs',      // Tech-focused SG / SEA roles
+  'nodeflux.io',              // Startup / tech roles SEA
+];
+
+/* ============================================================
+   STATE
+============================================================ */
+let currentStep      = 1;
+let cvUploaded       = false;
+let achievements     = [];
+let allJobs          = [];
+let cvProfile        = null;
+let cvText           = '';
+let workerReady      = false;
+let exaReady         = false;
+let currentModalType = null;
+
+/* ============================================================
+   ON LOAD — ping the Worker for both routes
+============================================================ */
+window.addEventListener('load', checkConnections);
+
+async function checkConnections() {
+  const banner = document.getElementById('statusBanner');
+
+  // Ping /api/chat (OpenAI) and /api/exa in parallel
+  const [chatOk, chatErr, exaOk, exaErr] = await Promise.all([
+    pingRoute('/api/chat', { messages: [] }),
+    pingRoute('/api/exa',  { query: 'ping', numResults: 0 }),
+  ]).then(([c, e]) => [c.ok, c.err, e.ok, e.err]);
+
+  workerReady = chatOk;
+  exaReady    = exaOk;
+
+  if (chatOk && exaOk) {
+    banner.className = 'status-banner ready';
+    banner.innerHTML =
+      '<i class="fa-solid fa-circle-check"></i>' +
+      '<span><strong>All systems ready.</strong> GPT-4o and Exa are connected.</span>';
+  } else if (chatOk && !exaOk) {
+    banner.className = 'status-banner partial';
+    banner.innerHTML =
+      '<i class="fa-solid fa-triangle-exclamation"></i>' +
+      `<span><strong>GPT-4o connected</strong> — Exa not ready: ${escapeHTML(exaErr)}. Add EXA_API_KEY to your Worker secrets. Job search will use demo data.</span>`;
+  } else if (!chatOk && exaOk) {
+    banner.className = 'status-banner partial';
+    banner.innerHTML =
+      '<i class="fa-solid fa-triangle-exclamation"></i>' +
+      `<span><strong>Exa connected</strong> — GPT-4o not ready: ${escapeHTML(chatErr)}. Add OPENAI_API_KEY to your Worker secrets.</span>`;
+  } else {
+    banner.className = 'status-banner error';
+    banner.innerHTML =
+      '<i class="fa-solid fa-circle-xmark"></i>' +
+      `<span><strong>Worker not connected.</strong> Check WORKER_URL is correct and the Worker is deployed. Running in demo mode.</span>`;
+  }
+}
+
+async function pingRoute(path, body) {
+  try {
+    const res = await fetch(`${WORKER_URL}${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    // 400 = route live, key present (request was intentionally invalid)
+    // 500 = route live but secret key missing
+    if (res.status === 500) {
+      const d = await res.json().catch(() => ({}));
+      return { ok: false, err: d.error || 'API key not configured in Worker.' };
+    }
+    return { ok: true, err: '' };
+  } catch (e) {
+    return { ok: false, err: 'Cannot reach Worker — check WORKER_URL.' };
+  }
+}
+
+/* ============================================================
+   WORKER HELPERS
+============================================================ */
+async function callWorker({ systemPrompt, userMessages, maxTokens = 2000, jsonMode = true }) {
+  const res = await fetch(`${WORKER_URL}/api/chat`, {
+    method:  'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model:      'gpt-4o',
+      messages:   [{ role: 'system', content: systemPrompt }, ...userMessages],
+      max_tokens: maxTokens,
+      ...(jsonMode && { response_format: { type: 'json_object' } }),
+    }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `Worker /api/chat returned ${res.status}`);
+  return data.choices[0].message.content;
+}
+
+async function callExa({ query, numResults = 8, domains = JOB_SITES }) {
+  const res = await fetch(`${WORKER_URL}/api/exa`, {
+    method:  'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      query,
+      numResults,
+      includeDomains: domains,
+      useAutoprompt:  true,
+      contents:       { text: true },
+    }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `Worker /api/exa returned ${res.status}`);
+  return data.results || [];
+}
+
+/* ============================================================
+   STEP NAVIGATION
+============================================================ */
+function goStep(n) {
+  if (n > 1 && !cvUploaded) { showToast('Please upload and analyse your CV first.', 'warning'); return; }
+  currentStep = n; updateStepperUI();
+}
+function nextStep() { if (currentStep < 4) { currentStep++; updateStepperUI(); } }
+function prevStep() { if (currentStep > 1) { currentStep--; updateStepperUI(); } }
+
+function updateStepperUI() {
+  document.querySelectorAll('.panel').forEach((p, i) => p.classList.toggle('active', i + 1 === currentStep));
+  for (let i = 1; i <= 4; i++) {
+    const ind = document.getElementById('step-ind-' + i);
+    const num = document.getElementById('step-num-' + i);
+    ind.classList.remove('active', 'done');
+    if (i === currentStep) { ind.classList.add('active'); num.textContent = i; }
+    else if (i < currentStep) { ind.classList.add('done'); num.innerHTML = '<i class="fa-solid fa-check" style="font-size:10px"></i>'; }
+    else { num.textContent = i; }
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============================================================
+   PDF TEXT EXTRACTION
+============================================================ */
+async function extractPDFText(arrayBuffer) {
+  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+  let text = '';
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const page    = await pdf.getPage(i);
+    const content = await page.getTextContent();
+    text += content.items.map(item => item.str).join(' ') + '\n';
+  }
+  return text.trim();
+}
+
+/* ============================================================
+   STEP 1: CV UPLOAD & PARSE
+============================================================ */
+function handleDragOver(e)  { e.preventDefault(); document.getElementById('uploadZone').classList.add('dragover'); }
+function handleDragLeave()  { document.getElementById('uploadZone').classList.remove('dragover'); }
+function handleDrop(e) {
+  e.preventDefault(); document.getElementById('uploadZone').classList.remove('dragover');
+  const file = e.dataTransfer.files[0];
+  if (file && file.type === 'application/pdf') processCVFile(file);
+  else showToast('Please upload a PDF file.', 'warning');
+}
+function handleCVUpload(e) { const f = e.target.files[0]; if (f) processCVFile(f); }
+
+function processCVFile(file) {
+  if (file.size > 10 * 1024 * 1024) { showToast('File exceeds 10 MB.', 'warning'); return; }
+  document.getElementById('uploadZone').style.display   = 'none';
+  document.getElementById('cvParsedBox').classList.remove('visible');
+  document.getElementById('cvError').style.display      = 'none';
+  document.getElementById('cvPreviewBar').classList.add('visible');
+  document.getElementById('cvFileName').textContent = file.name;
+  document.getElementById('cvFileSize').textContent  = formatBytes(file.size);
+  document.getElementById('cvLoading').classList.add('active');
+  resetSteps(['ls1','ls2','ls3','ls4']);
+
+  const reader = new FileReader();
+  reader.onload = async (ev) => {
+    try {
+      setStep('ls1', 'active');
+      cvText = await extractPDFText(ev.target.result);
+      if (!cvText || cvText.length < 50)
+        throw new Error('Could not extract readable text. Try a text-based (not scanned) PDF.');
+      setStep('ls1', 'done');
+      await parseCVWithAI();
+    } catch(err) { showCVError(err.message); }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+async function parseCVWithAI() {
+  let s = 1;
+  const rest = ['ls2','ls3','ls4'];
+  setStep('ls2', 'active');
+  const iv = setInterval(() => {
+    if (s < rest.length) { setStep(rest[s-1],'done'); setStep(rest[s],'active'); s++; }
+  }, 900);
+
+  try {
+    let rawText;
+    if (workerReady) {
+      rawText = await callWorker({
+        systemPrompt: `You are a CV parser. Extract structured information from the CV text.
+Return ONLY valid JSON matching this schema — no markdown, no commentary:
+{
+  "name": "string",
+  "email": "string or null",
+  "phone": "string or null",
+  "summary": "1-2 sentence professional summary",
+  "education": [{ "degree": "string", "institution": "string", "year": "string" }],
+  "experience": [{ "role": "string", "company": "string", "duration": "string", "highlights": ["string"] }],
+  "skills": { "technical": ["string"], "tools": ["string"], "soft": ["string"] },
+  "languages": ["string"],
+  "certifications": ["string"],
+  "notable": "standout achievement in 1 sentence or null"
+}`,
+        userMessages: [{ role: 'user', content: `CV text:\n\n${cvText}\n\nParse it and return the JSON.` }],
+        maxTokens: 2000,
+      });
+    } else {
+      await new Promise(r => setTimeout(r, 2000));
+      rawText = JSON.stringify({
+        name:'Demo User', email:'demo@example.com', phone:null,
+        summary:'Fresh CS graduate — set WORKER_URL to parse a real CV.',
+        education:[{degree:'B.Comp (Computer Science)',institution:'National University of Singapore',year:'2024'}],
+        experience:[{role:'Data Analyst Intern',company:'DBS Bank',duration:'May–Aug 2023',highlights:['Tableau dashboards','SQL reporting']}],
+        skills:{technical:['Python','SQL','Machine Learning'],tools:['Tableau','Git','Excel'],soft:['Communication','Teamwork']},
+        languages:['English','Mandarin'], certifications:[], notable:"GPA 3.8, Dean's List"
+      });
+    }
+
+    clearInterval(iv);
+    rest.forEach(id => setStep(id, 'done'));
+    await new Promise(r => setTimeout(r, 300));
+    cvProfile = JSON.parse(rawText.replace(/```json|```/g,'').trim());
+    document.getElementById('cvLoading').classList.remove('active');
+    renderCVProfile(cvProfile);
+    cvUploaded = true;
+    document.getElementById('step1Next').removeAttribute('disabled');
+    showToast('CV analysed successfully.', 'success');
+
+  } catch(err) { clearInterval(iv); showCVError(err.message); }
+}
+
+function showCVError(msg) {
+  document.getElementById('cvLoading').classList.remove('active');
+  document.getElementById('uploadZone').style.display = '';
+  document.getElementById('cvPreviewBar').classList.remove('visible');
+  const el = document.getElementById('cvError');
+  el.style.display = 'block';
+  el.innerHTML = `<div class="error-callout"><i class="fa-solid fa-circle-xmark"></i><p><strong>Could not analyse CV.</strong> ${escapeHTML(msg)}</p></div>`;
+  showToast('CV analysis failed.', 'error');
+}
+
+function renderCVProfile(p) {
+  document.getElementById('cvParsedBox').classList.add('visible');
+  const allSkills = [...(p.skills?.technical||[]),...(p.skills?.tools||[])];
+  document.getElementById('cvParsedCount').textContent = `${p.name||'CV'} — ${allSkills.length} skills extracted`;
+  document.getElementById('cvTags').innerHTML = [
+    ...(p.skills?.technical||[]).map(s=>`<span class="tag tag-brand">${escapeHTML(s)}</span>`),
+    ...(p.skills?.tools||[]).map(s=>`<span class="tag tag-default">${escapeHTML(s)}</span>`),
+    ...(p.skills?.soft||[]).map(s=>`<span class="tag tag-warning">${escapeHTML(s)}</span>`)
+  ].join('');
+  const sections = [];
+  if (p.summary) sections.push({icon:'fa-user',label:'Summary',body:escapeHTML(p.summary)});
+  if (p.education?.length) sections.push({icon:'fa-graduation-cap',label:'Education',
+    body:p.education.map(e=>`<strong>${escapeHTML(e.degree)}</strong> — ${escapeHTML(e.institution)} (${escapeHTML(e.year||'')})`).join('<br>')});
+  if (p.experience?.length) sections.push({icon:'fa-briefcase',label:'Experience',
+    body:p.experience.map(e=>`<strong>${escapeHTML(e.role)}</strong> at ${escapeHTML(e.company)} (${escapeHTML(e.duration||'')})`
+      +(e.highlights?.length?'<br><span style="color:var(--text-muted)">· '+e.highlights.map(h=>escapeHTML(h)).join(' · ')+'</span>':'')).join('<br><br>')});
+  if (p.certifications?.length) sections.push({icon:'fa-certificate',label:'Certifications',body:p.certifications.map(c=>escapeHTML(c)).join(', ')});
+  if (p.notable) sections.push({icon:'fa-star',label:'Notable',body:escapeHTML(p.notable)});
+  document.getElementById('cvProfileSections').innerHTML = sections.map(s=>`
+    <div class="cv-section">
+      <div class="cv-section-header"><i class="fa-solid ${s.icon}"></i> ${s.label}</div>
+      <div class="cv-section-body">${s.body}</div>
+    </div>`).join('');
+}
+
+function removeCv() {
+  document.getElementById('uploadZone').style.display='';
+  document.getElementById('cvPreviewBar').classList.remove('visible');
+  document.getElementById('cvParsedBox').classList.remove('visible');
+  document.getElementById('cvLoading').classList.remove('active');
+  document.getElementById('cvError').style.display='none';
+  document.getElementById('cvInput').value='';
+  document.getElementById('step1Next').setAttribute('disabled','');
+  cvUploaded=false; cvProfile=null; cvText='';
+}
+
+function resetSteps(ids) {
+  ids.forEach(id => { const el=document.getElementById(id); el.className='loading-step'; el.querySelector('i').className='fa-regular fa-circle'; });
+}
+function setStep(id, state) {
+  const el = document.getElementById(id);
+  el.classList.remove('active','done');
+  if (state==='active') { el.classList.add('active'); el.querySelector('i').className='fa-solid fa-circle-notch fa-spin'; }
+  if (state==='done')   { el.classList.add('done');   el.querySelector('i').className='fa-solid fa-circle-check'; }
+}
+
+/* ============================================================
+   STEP 2: ACHIEVEMENTS
+============================================================ */
+const MODAL_CONFIGS = {
+  text:{ title:'Add certifications or awards',
+    bodyHTML:`<label class="form-label">Certifications, awards, or notable coursework</label>
+              <textarea id="m-textarea" class="form-textarea" placeholder="e.g. Google Data Analytics Certificate, Dean's List 2023…"></textarea>`,
+    saveLabel:'Add to profile', icon:'fa-regular fa-file-lines',
+    getValue:()=>document.getElementById('m-textarea')?.value?.trim()||'' },
+  img:{ title:'Upload portfolio screenshots',
+    bodyHTML:`<label class="form-label">Select image files</label>
+              <input type="file" id="m-img" accept="image/*" multiple class="form-input" style="padding:8px;">`,
+    saveLabel:'Upload image', icon:'fa-regular fa-image',
+    getValue:()=>{ const f=document.getElementById('m-img')?.files; return f?.length?Array.from(f).map(x=>x.name).join(', '):''; } },
+  link:{ title:'Add a portfolio or GitHub link',
+    bodyHTML:`<label class="form-label">URL</label>
+              <input type="url" id="m-link" class="form-input" placeholder="https://github.com/yourname">`,
+    saveLabel:'Add link', icon:'fa-solid fa-link',
+    getValue:()=>document.getElementById('m-link')?.value?.trim()||'' },
+  ref:{ title:'Add a reference or referral',
+    bodyHTML:`<label class="form-label">Name and title</label>
+              <input type="text" id="m-name" class="form-input" placeholder="Jane Doe, Senior Manager @ DBS" style="margin-bottom:10px;">
+              <label class="form-label">Email or LinkedIn</label>
+              <input type="text" id="m-contact" class="form-input" placeholder="jane.doe@dbs.com">`,
+    saveLabel:'Add reference', icon:'fa-solid fa-user-check',
+    getValue:()=>{ const n=document.getElementById('m-name')?.value?.trim()||''; const c=document.getElementById('m-contact')?.value?.trim()||''; return n?(c?`${n} — ${c}`:n):c; } },
+};
+
+function openAchieveModal(type) {
+  currentModalType=type; const cfg=MODAL_CONFIGS[type];
+  document.getElementById('modalContent').innerHTML=
+    `<h2 class="modal-title">${cfg.title}</h2>${cfg.bodyHTML}
+     <div class="modal-footer">
+       <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+       <button class="btn btn-primary" onclick="saveAchievement()"><i class="${cfg.icon}"></i> ${cfg.saveLabel}</button>
+     </div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+  setTimeout(()=>{ const f=document.querySelector('#modalContent input,#modalContent textarea'); if(f)f.focus(); },100);
+}
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); currentModalType=null; }
+function saveAchievement() {
+  const cfg=MODAL_CONFIGS[currentModalType]; const val=cfg.getValue();
+  if(!val){ showToast('Please enter something before saving.','warning'); return; }
+  achievements.push({type:currentModalType,value:val});
+  document.getElementById('ac-'+currentModalType).classList.add('added');
+  document.getElementById('added-'+currentModalType).style.display='inline-flex';
+  const icons={text:'fa-regular fa-file-lines',img:'fa-regular fa-image',link:'fa-solid fa-link',ref:'fa-solid fa-user-check'};
+  const item=document.createElement('div'); item.className='achieve-item';
+  item.innerHTML=`<i class="${icons[currentModalType]}"></i>${escapeHTML(val)}`;
+  document.getElementById('achieveList').appendChild(item);
+  closeModal(); showToast('Added to your profile.','success');
+}
+document.getElementById('modalOverlay').addEventListener('click',e=>{ if(e.target===e.currentTarget)closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.getElementById('modalOverlay').classList.contains('open'))closeModal(); });
+
+/* ============================================================
+   STEP 3
+============================================================ */
+// Map category chips to tighter Exa queries for better results
+const CATEGORY_QUERY_MAP = {
+  'Software Engineering': 'software engineer developer entry level jobs Singapore 2025',
+  'Data & Analytics':     'data analyst business analyst entry level jobs Singapore 2025',
+  'Product Management':   'product manager associate entry level jobs Singapore 2025',
+  'UX Design':            'UX UI designer entry level jobs Singapore 2025',
+  'Marketing & Growth':   'marketing digital growth entry level jobs Singapore 2025',
+  'Finance & Accounting': 'finance accounting analyst entry level jobs Singapore 2025',
+  'Consulting':           'management consulting analyst entry level jobs Singapore 2025',
+};
+
+function selectCategory(el, cat) {
+  document.querySelectorAll('#categoryChips .chip').forEach(c=>c.classList.remove('active')); el.classList.add('active');
+  const ta = document.getElementById('jobPrompt');
+  ta.value = `${cat} role in Singapore, entry level, open to hybrid or remote. `;
+  ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+}
+
+/* ============================================================
+   STEP 4: JOB SEARCH — Exa scrape → GPT-4o analysis
+============================================================ */
+async function runJobSearch() {
+  const prompt = document.getElementById('jobPrompt').value.trim();
+  if (!prompt) { document.getElementById('jobPrompt').focus(); showToast('Describe the role you are looking for.', 'warning'); return; }
+
+  const prefs = [...document.querySelectorAll('#prefChips .chip.active')].map(c=>c.textContent).join(', ');
+  const activeCategory = document.querySelector('#categoryChips .chip.active')?.textContent || '';
+  const exaQuery = CATEGORY_QUERY_MAP[activeCategory]
+    || `${prompt.slice(0,100)} jobs Singapore 2025`;
+
+  currentStep=4; updateStepperUI();
+  document.getElementById('searchLoading').classList.add('active');
+  document.getElementById('resultsContent').style.display='none';
+  document.getElementById('searchError').style.display='none';
+  document.getElementById('studyPlanBox').style.display='none';
+
+  const steps = ['sl1','sl2','sl3','sl4'];
+  resetSteps(steps);
+
+  try {
+    // ── Stage 1: Exa fetches real listings ───────────────────
+    setStep('sl1','active');
+
+    let rawListings = [];
+    if (exaReady) {
+      rawListings = await callExa({ query: exaQuery, numResults: 8, domains: JOB_SITES });
+    }
+
+    setStep('sl1','done');
+
+    if (!rawListings.length) {
+      // Fall back to demo data if Exa not connected or returned nothing
+      renderResults(buildDemoResults(prompt));
+      document.getElementById('searchLoading').classList.remove('active');
+      return;
+    }
+
+    // ── Stage 2: GPT-4o analyses each listing vs the CV ──────
+    setStep('sl2','active');
+    document.getElementById('searchLoadingTitle').textContent =
+      `Analysing ${rawListings.length} listings against your CV…`;
+
+    const profileStr      = cvProfile ? JSON.stringify(cvProfile) : 'Fresh graduate.';
+    const achievementStr  = achievements.length
+      ? achievements.map(a=>`${a.type}: ${a.value}`).join('\n')
+      : 'None.';
+
+    // Analyse in parallel — each listing is one GPT-4o call
+    const analysed = await Promise.all(
+      rawListings.map((listing, idx) =>
+        analyseOneListing(listing, idx + 1, profileStr, achievementStr)
+      )
+    );
+
+    setStep('sl2','done');
+
+    // ── Stage 3: Identify gaps ────────────────────────────────
+    setStep('sl3','active');
+    const allMissing = [...new Set(analysed.flatMap(j => j.missing || []))];
+    await new Promise(r => setTimeout(r, 400)); // brief visual pause
+    setStep('sl3','done');
+
+    // ── Stage 4: GPT-4o generates the action plan ─────────────
+    setStep('sl4','active');
+    document.getElementById('searchLoadingTitle').textContent = 'Generating your action plan…';
+
+    let actionPlan = [], summary = '', marketNote = '';
+
+    if (workerReady) {
+      const planRaw = await callWorker({
+        systemPrompt: `You are a career coach for fresh graduates in Singapore.
+Given a candidate profile and skill gaps found across real job listings,
+return ONLY valid JSON — no markdown:
+{
+  "summary":    "1 sentence on the candidate's overall fit for this job market",
+  "marketNote": "1-2 sentences on the current Singapore market for this role type",
+  "actionPlan": [{
+    "rank": 1,
+    "skill": "skill name",
+    "why": "which roles this unlocks and why it matters",
+    "resource": "specific free or affordable course name",
+    "resourceUrl": "https://...",
+    "duration": "~N weeks"
+  }]
+}
+Return 3-5 action plan items ranked by impact on overall match rate.`,
+        userMessages: [{ role: 'user', content:
+          `Candidate profile:\n${profileStr}\n\nAchievements:\n${achievementStr}\n\nJob target: ${prompt}\nPreferences: ${prefs||'none'}\n\nSkill gaps found across ${analysed.length} real listings:\n${allMissing.join(', ')||'none identified'}\n\nGenerate the JSON.`
+        }],
+        maxTokens: 1200,
+      });
+      const planParsed = JSON.parse(planRaw.replace(/```json|```/g,'').trim());
+      actionPlan  = planParsed.actionPlan  || [];
+      summary     = planParsed.summary     || '';
+      marketNote  = planParsed.marketNote  || '';
+    }
+
+    setStep('sl4','done');
+    await new Promise(r => setTimeout(r, 300));
+
+    document.getElementById('searchLoading').classList.remove('active');
+    renderResults({ jobs: analysed, actionPlan, summary, marketNote });
+
+  } catch(err) {
+    steps.forEach(id => setStep(id,'done'));
+    document.getElementById('searchLoading').classList.remove('active');
+    const el = document.getElementById('searchError');
+    el.style.display = 'block';
+    el.innerHTML = `<div class="error-callout"><i class="fa-solid fa-circle-xmark"></i><p><strong>Job search failed.</strong> ${escapeHTML(err.message)}</p></div>`;
+    showToast('Job search failed.','error');
+    console.error(err);
+  }
+}
+
+// Analyse a single Exa listing against the CV with one GPT-4o call
+async function analyseOneListing(listing, id, profileStr, achievementStr) {
+  const title  = listing.title   || 'Unknown role';
+  const url    = listing.url     || '';
+  const text   = (listing.text   || listing.content || '').slice(0, 2500);
+  const source = sourceLabelFromUrl(url);
+
+  if (!text || text.trim().length < 80) {
+    return emptyJob(id, title, url, source, 'Insufficient content to analyse.');
+  }
+
+  try {
+    const raw = await callWorker({
+      systemPrompt: `You are a career analyst for fresh graduates in Singapore.
+Analyse this job posting against the candidate profile and return ONLY valid JSON — no markdown:
+{
+  "title":     "exact job title from the posting",
+  "company":   "company name",
+  "location":  "city and work arrangement e.g. Singapore · Hybrid",
+  "salary":    "salary range if stated, else N/A",
+  "contract":  "Full-time | Part-time | Contract | Internship",
+  "type":      "strong if candidate meets 70% or more of requirements, else partial",
+  "matched":   ["skills the candidate already has that match this role"],
+  "missing":   ["key required skills the candidate likely lacks"],
+  "whyMatch":  "1 sentence explaining the match level for a fresh grad"
+}`,
+      userMessages: [{ role: 'user', content:
+        `Candidate profile:\n${profileStr}\n\nAchievements:\n${achievementStr}\n\nJob posting (title hint: ${title}):\n${text}\n\nReturn the analysis JSON.`
+      }],
+      maxTokens: 600,
+    });
+    const parsed = JSON.parse(raw.replace(/```json|```/g,'').trim());
+    return { id, url, source, ...parsed };
+  } catch(e) {
+    return emptyJob(id, title, url, source, `Analysis error: ${e.message}`);
+  }
+}
+
+function sourceLabelFromUrl(url) {
+  try {
+    const host = new URL(url).hostname.replace('www.','');
+    if (host.includes('mycareersfuture')) return 'MyCareersFuture';
+    if (host.includes('linkedin'))        return 'LinkedIn';
+    if (host.includes('jobstreet'))       return 'JobStreet';
+    if (host.includes('jobsdb'))          return 'JobsDB';
+    if (host.includes('glassdoor'))       return 'Glassdoor';
+    if (host.includes('techinasia'))      return 'Tech in Asia';
+    return host || 'Job Board';
+  } catch(_) { return 'Job Board'; }
+}
+
+function emptyJob(id, title, url, source, whyMatch) {
+  return { id, title, company:'N/A', location:'Singapore', salary:'N/A',
+           contract:'Full-time', source, url, type:'partial',
+           matched:[], missing:[], whyMatch };
+}
+
+// Demo data shown when Worker / Exa not connected
+function buildDemoResults(prompt) {
+  return {
+    summary: 'Demo mode — connect your Cloudflare Worker with EXA_API_KEY to get real live listings.',
+    marketNote: 'Set WORKER_URL in this file and add both OPENAI_API_KEY and EXA_API_KEY as Worker secrets.',
+    jobs: [
+      {id:1,title:'Data Analyst (Entry Level)',company:'Grab',location:'Singapore · Hybrid',salary:'SGD 4,500–5,500/mo',contract:'Full-time',source:'MyCareersFuture',url:'https://mycareersfuture.gov.sg',type:'strong',matched:['Python','SQL','Tableau'],missing:['Spark','Airflow'],whyMatch:'Core analytics stack matches directly.'},
+      {id:2,title:'Junior Business Analyst',company:'DBS Bank',location:'Singapore',salary:'SGD 4,000–5,000/mo',contract:'Full-time',source:'MyCareersFuture',url:'https://mycareersfuture.gov.sg',type:'strong',matched:['SQL','Excel','Python'],missing:['Power BI'],whyMatch:'SQL and Excel strength are strong signals.'},
+      {id:3,title:'Analytics Associate',company:'Carousell',location:'Singapore · Remote OK',salary:'SGD 3,800–4,800/mo',contract:'Full-time',source:'JobStreet',url:'https://jobstreet.com.sg',type:'strong',matched:['Tableau','SQL','Python'],missing:['Looker'],whyMatch:'End-to-end analytics skills align well.'},
+      {id:4,title:'Data Engineer',company:'Sea Group',location:'Singapore · Hybrid',salary:'SGD 5,000–6,500/mo',contract:'Full-time',source:'LinkedIn',url:'https://linkedin.com/jobs',type:'partial',matched:['Python','SQL','Git'],missing:['Spark','Kafka','AWS','dbt'],whyMatch:'Scripting skills present but engineering stack is missing.'},
+      {id:5,title:'ML Engineer (Fresh Grad)',company:'Shopee',location:'Singapore',salary:'SGD 5,500–7,000/mo',contract:'Full-time',source:'Glassdoor',url:'https://glassdoor.com',type:'partial',matched:['Python','Machine Learning','Git'],missing:['PyTorch','MLOps','Docker'],whyMatch:'ML fundamentals exist but production tooling needs work.'},
+    ],
+    actionPlan: [
+      {rank:1,skill:'Apache Spark',why:'Unlocks Data Engineer roles at Sea and Grab',resource:'Coursera: Big Data with Spark',resourceUrl:'https://www.coursera.org/learn/big-data-essentials',duration:'~3 weeks'},
+      {rank:2,skill:'AWS Cloud Practitioner',why:'Required or preferred in 3 of 5 demo listings',resource:'AWS Skill Builder (free)',resourceUrl:'https://skillbuilder.aws/',duration:'~4 weeks'},
+      {rank:3,skill:'Power BI',why:'Closes the gap for the DBS role immediately',resource:'Microsoft Learn (free)',resourceUrl:'https://learn.microsoft.com/en-us/training/powerplatform/power-bi',duration:'~1 week'},
+    ],
+  };
+}
+
+/* ============================================================
+   RENDER RESULTS
+============================================================ */
+function renderResults(result) {
+  document.getElementById('resultsContent').style.display = 'block';
+  allJobs = result.jobs || [];
+  const strong  = allJobs.filter(j=>j.type==='strong').length;
+  const partial = allJobs.filter(j=>j.type==='partial').length;
+  const allMissing = [...new Set(allJobs.flatMap(j=>j.missing||[]))];
+  document.getElementById('statStrong').textContent  = strong;
+  document.getElementById('statPartial').textContent = partial;
+  document.getElementById('statGaps').textContent    = allMissing.length;
+  document.getElementById('resultsSub').textContent  =
+    (result.summary||'') +
+    ` Found ${allJobs.length} listings — ${strong} strong match, ${partial} partial. ${allMissing.length} skills to add.` +
+    (result.marketNote ? ' ' + result.marketNote : '');
+  document.getElementById('fAll').classList.add('active');
+  document.getElementById('fStrong').classList.remove('active');
+  document.getElementById('fPartial').classList.remove('active');
+  renderJobCards(allJobs);
+  renderActionPlan(result.actionPlan || []);
+}
+
+function renderJobCards(jobs) {
+  const list = document.getElementById('jobList');
+  if (!jobs.length) { list.innerHTML='<p style="color:var(--text-muted);font-size:14px;padding:1rem 0">No matches for this filter.</p>'; return; }
+  list.innerHTML = jobs.map(j => `
+    <article class="job-card ${j.type}" id="jc-${j.id}" onclick="toggleJobDetail(${j.id})" role="button" tabindex="0" aria-expanded="false" onkeydown="if(event.key==='Enter')toggleJobDetail(${j.id})">
+      <div class="job-top">
+        <div><p class="job-role">${escapeHTML(j.title)}</p><p class="job-company">${escapeHTML(j.company)}</p></div>
+        <span class="match-badge ${j.type}">
+          <i class="fa-solid ${j.type==='strong'?'fa-circle-check':'fa-circle-half-stroke'}"></i>
+          ${j.type==='strong'?'Strong match':'Partial match'}
+        </span>
+      </div>
+      <div class="job-meta">
+        <span class="job-meta-item"><i class="fa-solid fa-location-dot"></i>${escapeHTML(j.location||'')}</span>
+        <span class="job-meta-item"><i class="fa-solid fa-coins"></i>${escapeHTML(j.salary||'N/A')}</span>
+        <span class="job-meta-item"><i class="fa-solid fa-briefcase"></i>${escapeHTML(j.contract||'')}</span>
+        ${j.url && j.url !== '#'
+          ? `<a href="${escapeHTML(j.url)}" target="_blank" rel="noopener noreferrer" class="job-meta-link" onclick="event.stopPropagation()"><i class="fa-solid fa-arrow-up-right-from-square"></i>${escapeHTML(j.source||'View listing')}</a>`
+          : `<span class="job-meta-item"><i class="fa-solid fa-globe"></i>${escapeHTML(j.source||'')}</span>`
+        }
+      </div>
+      <div class="skill-row">
+        ${(j.matched||[]).map(s=>`<span class="tag tag-success"><i class="fa-solid fa-check" style="font-size:10px"></i>${escapeHTML(s)}</span>`).join('')}
+        ${(j.missing||[]).map(s=>`<span class="tag tag-danger"><i class="fa-solid fa-plus" style="font-size:10px"></i>${escapeHTML(s)}</span>`).join('')}
+      </div>
+      <div class="job-expand-hint"><i class="fa-solid fa-chevron-down"></i> See skill gaps</div>
+      <div class="job-detail" id="jd-${j.id}">
+        ${j.whyMatch?`<p style="font-size:13px;color:var(--text-secondary);margin-bottom:10px;font-style:italic;">"${escapeHTML(j.whyMatch)}"</p>`:''}
+        <p class="detail-heading">Skills to add</p>
+        <div class="gap-items">
+          ${(j.missing||[]).map(s=>`<div class="gap-row"><i class="fa-solid fa-triangle-exclamation"></i><span><strong>${escapeHTML(s)}</strong> — not found in your CV or achievements</span></div>`).join('')}
+        </div>
+      </div>
+    </article>`).join('');
+}
+
+function toggleJobDetail(id) {
+  const d=document.getElementById('jd-'+id), c=document.getElementById('jc-'+id);
+  const open=d.classList.toggle('open'); c.classList.toggle('expanded',open); c.setAttribute('aria-expanded',open);
+}
+function filterJobs(type, el) {
+  document.querySelectorAll('#resultsContent .chip-row .chip').forEach(c=>c.classList.remove('active')); el.classList.add('active');
+  renderJobCards(type==='all'?allJobs:allJobs.filter(j=>j.type===type));
+}
+function renderActionPlan(plan) {
+  const nc = ['n1','n2','n3','n-more','n-more'];
+  document.getElementById('planItems').innerHTML = plan.map((p,i) => `
+    <div class="plan-item">
+      <div class="plan-num ${nc[Math.min(i,4)]}">${p.rank}</div>
+      <div class="plan-info">
+        <p class="plan-skill">${escapeHTML(p.skill)}</p>
+        <p class="plan-why">${escapeHTML(p.why)}</p>
+        <div class="plan-resource-row">
+          <a href="${escapeHTML(p.resourceUrl||'#')}" target="_blank" rel="noopener noreferrer" class="plan-resource" onclick="event.stopPropagation()">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> ${escapeHTML(p.resource||'')}
+          </a>
+          <span class="plan-duration">${escapeHTML(p.duration||'')}</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+/* ============================================================
+   STUDY PLAN
+============================================================ */
+async function generateStudyPlan() {
+  const box=document.getElementById('studyPlanBox'), content=document.getElementById('studyPlanContent');
+  box.style.display='block';
+  content.innerHTML='<div style="text-align:center;padding:2rem"><div class="spinner" style="margin:0 auto 1rem"></div><p style="color:var(--text-muted);font-size:13px">GPT-4o is building your study plan…</p></div>';
+  box.scrollIntoView({behavior:'smooth',block:'start'});
+  const missingSkills = [...new Set(allJobs.flatMap(j=>j.missing||[]))];
+  try {
+    const text = await callWorker({
+      systemPrompt:`You are a career coach creating a personalised week-by-week study plan for a fresh graduate.
+Write in clear plain text with week headers (Week 1, Week 2, etc.).
+Be specific: name exact courses, resources, practice projects, and daily time commitments.
+Keep it motivating but realistic. 4-6 weeks total. End with a job application prep week.`,
+      userMessages:[{role:'user',content:
+        `Candidate profile: ${JSON.stringify(cvProfile||{})}\n\nSkills to acquire: ${missingSkills.join(', ')}\n\nCreate the study plan.`}],
+      maxTokens: 1500,
+      jsonMode: false,
+    });
+    content.innerHTML=`<div style="white-space:pre-wrap;font-size:14px;line-height:1.8;color:var(--text-secondary)">${escapeHTML(text)}</div>`;
+  } catch(err) {
+    content.innerHTML=`<div class="error-callout"><i class="fa-solid fa-circle-xmark"></i><p><strong>Could not generate study plan.</strong> ${escapeHTML(err.message)}</p></div>`;
+  }
+}
+
+/* ============================================================
+   EXPORT CSV
+============================================================ */
+function exportReport() {
+  const rows = [
+    ['Title','Company','Location','Salary','Contract','Match','Source','URL','Matched Skills','Missing Skills'],
+    ...allJobs.map(j=>[j.title,j.company,j.location,j.salary,j.contract,
+      j.type==='strong'?'Strong':'Partial',j.source||'',j.url||'',
+      (j.matched||[]).join('; '),(j.missing||[]).join('; ')])
+  ];
+  const csv = rows.map(r=>r.map(c=>`"${String(c||'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a = Object.assign(document.createElement('a'),{
+    href: URL.createObjectURL(new Blob([csv],{type:'text/csv'})),
+    download: 'jinkum-job-matches.csv'
+  });
+  a.click(); showToast('Report downloaded.','success');
+}
+
+/* ============================================================
+   RESET
+============================================================ */
+function resetAll() {
+  if(!confirm('Start over? All data and results will be cleared.'))return;
+  currentStep=1; cvUploaded=false; achievements=[]; allJobs=[]; cvProfile=null; cvText='';
+  removeCv();
+  document.getElementById('achieveList').innerHTML='';
+  ['text','img','link','ref'].forEach(t=>{
+    document.getElementById('ac-'+t).classList.remove('added');
+    document.getElementById('added-'+t).style.display='none';
+  });
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  document.getElementById('jobPrompt').value='';
+  document.getElementById('searchLoading').classList.remove('active');
+  document.getElementById('searchLoadingTitle').textContent = 'Searching live job listings…';
+  document.getElementById('resultsContent').style.display='none';
+  document.getElementById('searchError').style.display='none';
+  document.getElementById('studyPlanBox').style.display='none';
+  updateStepperUI(); showToast('Ready to start again.','info');
+}
+
+/* ============================================================
+   TOAST & UTILS
+============================================================ */
+function showToast(msg, type='default') {
+  const icons={success:'fa-circle-check',info:'fa-circle-info',warning:'fa-triangle-exclamation',error:'fa-circle-xmark'};
+  const t=document.createElement('div');
+  t.className=`toast${type==='success'?' success':type==='info'?' info':type==='warning'?' warning':''}`;
+  t.innerHTML=`<i class="fa-solid ${icons[type]||'fa-circle-info'}"></i>${escapeHTML(msg)}`;
+  document.getElementById('toastContainer').appendChild(t);
+  setTimeout(()=>{ t.style.opacity='0'; t.style.transition='opacity .3s'; setTimeout(()=>t.remove(),300); },3500);
+}
+function escapeHTML(str) { const d=document.createElement('div'); d.appendChild(document.createTextNode(String(str||''))); return d.innerHTML; }
+function formatBytes(b) { if(b<1024)return b+' B'; if(b<1024*1024)return Math.round(b/1024)+' KB'; return(b/(1024*1024)).toFixed(1)+' MB'; }
+</script>
+</body>
+</html>
